@@ -318,6 +318,35 @@ aside.rail{display:none}
 .chap .n{font-size:13px;font-weight:800;color:var(--primary);min-width:22px;font-feature-settings:"tnum"}
 .chap .tt{font-weight:600;font-size:15.5px}
 .chap .wh{font-size:13px;color:var(--muted);margin-left:auto;text-align:right}
+/* --- Busca no manual (/manual/): campo no hero + resultados no lugar da grade --- */
+.busca{margin:24px 0 0;max-width:38rem}
+.busca[hidden],.res[hidden],.chaps[hidden]{display:none}
+.busca label{display:block;font-size:13px;font-weight:700;color:#DCE2FF;margin:0 0 8px}
+.busca .campo{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 14px;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);border:2px solid transparent}
+.busca .campo:focus-within{border-color:#B4C5FF}
+.busca svg{flex:none}
+.busca input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16.5px;padding:15px 0;color:var(--text);background:transparent}
+.busca input::placeholder{color:#7A7B86}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca .limpar{border:0;background:var(--inner);color:var(--muted);border-radius:99px;width:30px;height:30px;cursor:pointer;font-size:15px;flex:none}
+.busca .limpar[hidden]{display:none}
+.busca .dica{font-size:13px;color:#C7D0F5;margin-top:8px}
+.busca .dica button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;
+  padding:4px 11px;margin:4px 4px 0 0;font:inherit;font-size:12.5px;cursor:pointer}
+.busca .dica button:hover{background:rgba(255,255,255,.24)}
+.res{padding:30px 0 32px}
+.res .contagem{font-size:14px;color:var(--muted);margin:0 0 12px}
+.res .item{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--card-border);
+  border-radius:14px;padding:14px 16px;margin:0 0 10px;max-width:46rem;box-shadow:var(--shadow)}
+.res .item:hover{border-color:var(--primary)}
+.res .cap{display:inline-block;font-size:12px;font-weight:700;color:var(--primary);
+  background:var(--primary-ctr);border-radius:99px;padding:2px 9px;margin:0 0 7px}
+.res .item h3{margin:0 0 5px;font-size:16.5px;line-height:1.35}
+.res .item p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.res mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 2px}
+.res .vazio{max-width:38rem;background:var(--card);border:1px dashed var(--card-border);border-radius:14px;padding:18px}
+.res .vazio p{margin:6px 0 0;color:var(--muted)}
 
 @media (min-width:700px){
   .cards{grid-template-columns:repeat(2,1fr)}

@@ -72,9 +72,21 @@
       <h1>Como usar o Fólio, tela por tela</h1>
       <p>Manual escrito para quem está abrindo o app pela primeira vez, inclusive quem</p>
       <p class="vs">Cobre a versão <strong>1.14.1</strong> do app.</p>
+      <div class="busca" id="busca" role="search" hidden>
+        <label for="q">Buscar no manual</label>
+        <div class="campo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#45464F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="Ex.: dólar, backup, DARF, amortização…">
+          <button type="button" class="limpar" id="limpar" aria-label="Limpar busca" hidden>✕</button>
+        </div>
+        <div class="dica">Buscas comuns:
+          <button type="button" data-q="dólar">dólar</button><button type="button" data-q="backup">backup</button><button type="button" data-q="imposto exterior">imposto exterior</button>
+        </div>
+      </div>
     </div>
   </header>
   <div class="wrap">
+    <section id="resultados" class="res" hidden aria-live="polite"></section>
     <div class="chaps">
       <a class="chap" href="/manual/primeiros-passos/"><span class="n">0</span><span class="tt">Primeiros passos</span><span class="wh">primeira abertura</span></a>
       <a class="chap" href="/manual/inicio/"><span class="n">1</span><span class="tt">Início</span><span class="wh">1ª aba da barra de baixo</span></a>
@@ -107,6 +119,75 @@
 </div>
   </div>
 </main>
+<script>
+{
+  const caixa = document.getElementById("busca"), q = document.getElementById("q"),
+        limpar = document.getElementById("limpar"), res = document.getElementById("resultados"),
+        caps = document.querySelector(".chaps");
+  let indice = null, carregando = null;
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function carregar() {
+    if (!carregando) carregando = fetch("/manual/busca.json").then(r => r.json())
+      .then(d => { indice = d.map(r => ({ ...r, nt: norm(r.t), nx: norm(r.x) })); buscar(); })
+      .catch(() => { carregando = null; });
+    return carregando;
+  }
+  function pintar(alvo, txt, termos) {
+    const n = norm(txt), marcas = [];
+    termos.forEach(t => { let i = 0; while ((i = n.indexOf(t, i)) !== -1) { marcas.push([i, i + t.length]); i += t.length; } });
+    marcas.sort((a, b) => a[0] - b[0]);
+    let pos = 0;
+    for (const [a, b] of marcas) {
+      if (a < pos) continue;
+      alvo.append(txt.slice(pos, a), el("mark", "", txt.slice(a, b)));
+      pos = b;
+    }
+    alvo.append(txt.slice(pos));
+  }
+  function trecho(txt, termos) {
+    const n = norm(txt);
+    let i = Math.min(...termos.map(t => { const k = n.indexOf(t); return k < 0 ? Infinity : k; }));
+    if (!isFinite(i)) i = 0;
+    const ini = Math.max(0, i - 60), s = txt.slice(ini, ini + 190);
+    return (ini > 0 ? "…" : "") + s + (ini + 190 < txt.length ? "…" : "");
+  }
+  function buscar() {
+    const termos = norm(q.value).split(/\s+/).filter(t => t.length >= 2);
+    limpar.hidden = !q.value;
+    if (!termos.length) { res.hidden = true; caps.hidden = false; return; }
+    if (!indice) { carregar(); return; }
+    const achados = indice.map(r => {
+      if (!termos.every(t => r.nt.includes(t) || r.nx.includes(t))) return null;
+      const score = termos.reduce((s, t) => s + (r.nt.includes(t) ? 10 : 0) + Math.min(r.nx.split(t).length - 1, 5), 0);
+      return { r, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    const total = achados.length, MAX = 30;
+    res.replaceChildren(); caps.hidden = true; res.hidden = false;
+    if (!achados.length) {
+      const v = el("div", "vazio");
+      v.append(el("strong", "", "Nada encontrado para “" + q.value + "”."));
+      const p = el("p", "", "Tente outra palavra (ex.: “dólar” em vez de “USD”) ou escreva para o ");
+      const a = el("a", "", "suporte"); a.href = "/suporte/";
+      p.append(a, " — respondemos em até 5 dias.");
+      v.append(p); res.append(v); return;
+    }
+    res.append(el("p", "contagem", total + (total === 1 ? " resultado" : " resultados") + " para “" + q.value + "”" +
+      (total > MAX ? " — mostrando os " + MAX + " mais relevantes. Acrescente uma palavra para refinar." : "")));
+    for (const { r } of achados.slice(0, MAX)) {
+      const a = el("a", "item"); a.href = r.u;
+      const h = el("h3"); pintar(h, r.t, termos);
+      const p = el("p"); pintar(p, trecho(r.x, termos), termos);
+      a.append(el("span", "cap", r.c), h, p); res.append(a);
+    }
+  }
+  caixa.hidden = false;
+  q.addEventListener("focus", carregar, { once: true });
+  q.addEventListener("input", buscar);
+  limpar.addEventListener("click", () => { q.value = ""; buscar(); q.focus(); });
+  caixa.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { q.value = b.dataset.q; carregar(); buscar(); }));
+}
+</script>
 <footer id="contato">
   <div class="wrap">
     <div class="ftgrid">
