@@ -48,7 +48,7 @@
 "publisher":{"@type":"Organization","name":"Fólio Invest","url":"https://folioinvest.com.br/"},
 "about":{"@type":"SoftwareApplication","name":"Fólio Invest",
 "applicationCategory":"FinanceApplication","operatingSystem":"Android",
-"softwareVersion":"1.14.1"},
+"softwareVersion":"1.15.2"},
 "isAccessibleForFree":true},
 {"@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Início","item":"https://folioinvest.com.br/"},
@@ -83,7 +83,7 @@
     <article>
       <p class="eyebrow">Manual do usuário · Capítulo 10</p>
       <h1>Eventos corporativos</h1>
-      <p class="verhdr"><em>Este capítulo descreve o Fólio Invest na versão <strong>1.14.1</strong>. Se o seu app estiver em outra versão, um detalhe de tela ou de comportamento pode ser diferente.</em></p>
+      <p class="verhdr"><em>Este capítulo descreve o Fólio Invest na versão <strong>1.15.2</strong>. Se o seu app estiver em outra versão, um detalhe de tela ou de comportamento pode ser diferente.</em></p>
       <div class="docmeta">
         <span class="tag">No app: Mais opções</span>
       </div>
@@ -139,7 +139,7 @@
 <p>Às vezes um fundo negociado na bolsa (FII, Fiagro listado, ETF) vende ativos e devolve parte do capital aos cotistas. Uma empresa também pode reduzir o capital e devolver dinheiro aos acionistas. É raro. No extrato de proventos da B3, isso aparece em linha própria, como <strong>Amortização</strong> ou <strong>Restituição de capital</strong>, separada de "Rendimento" e "Dividendo".</p>
 <p>Se a amortização veio de um fundo fora da bolsa (uma posição de patrimônio), o caminho é outro: veja <a href="/manual/posicoes-de-patrimonio/#recebi-uma-amortizacao-preciso-lancar-no-app">Recebi uma amortização. Preciso lançar no app?</a></p>
 <p><strong>Como fica o imposto.</strong> O valor recebido <strong>reduz o custo de aquisição</strong> das cotas ou ações que você continua tendo. Para os fundos em geral, a lei manda abater a amortização do custo e tributar só o que passar dele (Lei 14.754/2023, art. 17). Em FII, Fiagro listado e ações, não há imposto retido na fonte. Para FII e Fiagro, a Receita não tem regra expressa, e o Fólio adota a mesma leitura, que nunca resulta em imposto menor que o devido. Em ETF (exceto o de renda fixa), o administrador retém 15% sobre a parte que passar do custo (Lei 14.754/2023, art. 24): confira no informe dele.</p>
-<p><strong>O que o app faz hoje:</strong> ainda não registra esse evento. A importação de proventos da B3 pula essas linhas de propósito, porque elas não são rendimento (o resumo da importação mostra "ignoradas (Restituição/Amortização — não tributáveis)"). Por isso, o preço médio continua <strong>sem a redução</strong>.</p>
+<p><strong>O que o app faz hoje:</strong> ainda não registra esse evento. A importação de proventos da B3 pula essas linhas de propósito, porque elas não são provento (o resumo da importação mostra "ignoradas (Amortização/Restituição de capital — não são provento; reduzem o custo do ativo)"). Por isso, o preço médio continua <strong>sem a redução</strong>.</p>
 <p><strong>Enquanto isso, faça assim:</strong></p>
 <ol><li><strong>Anote o valor recebido</strong>, por papel e data. Ele está no extrato de proventos da B3.</li><li><strong>Bens e Direitos:</strong> no <strong>programa da declaração da Receita</strong>, declare o custo do ativo <strong>menos o total amortizado</strong>. O relatório do app vai continuar mostrando o valor sem a redução: não tente acertar isso no app, corrija só na declaração.</li><li><strong>Na venda:</strong> o lucro correto usa o custo reduzido. Ele é <strong>maior</strong> do que o app mostra, e o DARF do app fica <strong>abaixo do devido</strong>. Refaça a conta ou confirme com um contador antes de pagar.</li><li><strong>Não edite compras antigas</strong> para simular a redução. Isso reescreve o preço médio de vendas feitas antes da amortização e muda DARFs já calculados.</li><li>Se o total amortizado <strong>passar do custo</strong> das cotas, o excedente é ganho tributável. Procure um contador.</li></ol>
 <h2 id="a-lista-de-eventos-cadastrados">A lista de eventos cadastrados<a class="anc" href="#a-lista-de-eventos-cadastrados" aria-label="Link para esta seção">#</a></h2>
